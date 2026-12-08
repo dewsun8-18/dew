@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8">
@@ -232,7 +232,7 @@
                 บัญชีร้านลูกชิ้น 4 สาขา
               </h1>
               <span id="navCurrentDayBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                พ.ย. 2569
+                ธ.ค. 2569
               </span>
             </div>
             <p class="text-xs text-slate-500 truncate hidden sm:block">
@@ -273,13 +273,13 @@
             </button>
             <div id="exportMenu" class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white shadow-xl border border-slate-100 py-1.5 z-40">
               <button onclick="downloadCSV(); hideExportMenu();" class="w-full text-left px-4 py-2 text-xs hover:bg-slate-50 text-slate-700 flex items-center gap-2">
-                <span>📊</span> ข้อมูลรายวัน 4 สาขา (พ.ย. 69 เดือนปัจจุบัน)
+                <span>📊</span> ข้อมูลรายวัน 4 สาขา (ธ.ค. 69 เดือนปัจจุบัน)
               </button>
               <button onclick="downloadOctoberCSV(); hideExportMenu();" class="w-full text-left px-4 py-2 text-xs hover:bg-slate-50 text-slate-700 flex items-center gap-2">
                 <span>📁</span> ข้อมูลรายวัน 4 สาขา (ต.ค. 69 ปิดสิ้นเดือน 31 วัน)
               </button>
               <button onclick="downloadAnnualCSV(); hideExportMenu();" class="w-full text-left px-4 py-2 text-xs hover:bg-slate-50 text-slate-700 flex items-center gap-2">
-                <span>📅</span> สรุปภาพรวมทั้งปี 2569 (11 เดือน)
+                <span>📅</span> สรุปภาพรวมทั้งปี 2569 (12 เดือน)
               </button>
               <div class="my-1 border-t border-slate-100"></div>
               <button onclick="downloadB1HistoryCSV(); hideExportMenu();" class="w-full text-left px-4 py-2 text-xs hover:bg-slate-50 text-blue-700 flex items-center gap-2">
@@ -565,10 +565,10 @@
           
           <!-- Card 1: Projected Revenue -->
           <div class="bg-indigo-900/40 border border-indigo-700/40 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
-            <span class="text-xs font-semibold text-indigo-300 block">ยอดขายรวมสะสม (พ.ย. 69)</span>
+            <span class="text-xs font-semibold text-indigo-300 block">ยอดขายรวมสะสม (ธ.ค. 69)</span>
             <div id="fcTotalRev" class="text-3xl sm:text-4xl font-extrabold font-num text-white mt-1.5">฿18,776</div>
             <div class="text-xs text-indigo-200/80 mt-2 flex items-center justify-between">
-              <span>เป้าหมายทั้งเดือน: <strong class="font-num text-white">฿160,000</strong></span>
+              <span>เป้าหมายทั้งเดือน: <strong id="fcMonthlyTargetDisplay" class="font-num text-white">฿180,000</strong></span>
               <span id="fcRemainingRevText" class="font-num text-emerald-400 font-semibold">สะสม 4 วัน 11.7% (เป้าหมาย 40k x 4 สาขา = 160k)</span>
             </div>
             <div class="w-full bg-indigo-950/80 h-2 rounded-full mt-3 overflow-hidden border border-indigo-800/50">
@@ -737,7 +737,7 @@
         <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between">
           <div>
             <h3 id="donutTitle" class="text-base sm:text-lg font-bold text-slate-900">
-              สัดส่วนยอดขาย 4 สาขา (พ.ย. 69)
+              สัดส่วนยอดขาย 4 สาขา (ธ.ค. 69)
             </h3>
             <p id="donutSub" class="text-xs text-slate-500">
               ยอดขายจริงสะสม 4 วัน (฿18,776)
@@ -922,7 +922,7 @@
         <div>
           <div class="flex items-center gap-2">
             <span id="annualPeriodBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">
-              มกราคม - พฤศจิกายน 2569 (11 เดือนเต็ม)
+              มกราคม - ธันวาคม 2569 (12 เดือนเต็ม)
             </span>
             <span id="annualSalesTag" class="text-xs text-amber-300 font-semibold">ยอดขายสะสมแตะ 1.535 ล้านบาท! 🚀</span>
           </div>
@@ -942,7 +942,7 @@
       <!-- 4 Metric Cards for Annual 2569 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-          <span id="annualMetric1Label" class="text-xs font-semibold uppercase tracking-wider text-indigo-600 block">ยอดขายรวมทั้งปี (11 เดือน)</span>
+          <span id="annualMetric1Label" class="text-xs font-semibold uppercase tracking-wider text-indigo-600 block">ยอดขายรวมทั้งปี (12 เดือน)</span>
           <div id="annualMetric1Rev" class="text-2xl sm:text-3xl font-bold font-num text-indigo-950 mt-1">฿1,535,420</div>
           <span id="annualMetric1Sub" class="text-xs text-slate-500 block mt-1">เฉลี่ย ฿139,584 / เดือน (แตะ 1.535 ล้าน)</span>
         </div>
@@ -968,7 +968,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
             <h4 class="text-base sm:text-lg font-bold text-slate-900">
-              ผลประกอบการรวม 4 สาขา รายเดือน (ม.ค. - 4 พ.ย. 2569)
+              ผลประกอบการรวม 4 สาขา รายเดือน (ม.ค. - ธ.ค. 2569)
             </h4>
             <p class="text-xs text-slate-500">
               ชี้ที่แท่งกราฟเพื่อดูรายรับ รายจ่าย และผลกำไรสุทธิแต่ละเดือน
@@ -1060,7 +1060,7 @@
             <tfoot id="annualTable1Foot" class="font-num">
               <tr class="bg-indigo-100/70 font-bold border-t-2 border-indigo-300 text-indigo-950">
                 <td class="py-3 px-3 font-sans">รวมทั้งกิจการ</td>
-                <td class="py-3 px-3 font-sans">ม.ค. - 4 พ.ย. 2569</td>
+                <td class="py-3 px-3 font-sans">ม.ค. - 4 ธ.ค. 2569</td>
                 <td class="py-3 px-3 text-indigo-900">฿1,516,605</td>
                 <td class="py-3 px-3">100.0%</td>
                 <td class="py-3 px-3">฿1,396,535</td>
@@ -1078,7 +1078,7 @@
       <!-- Table 2: ผลประกอบการรายเดือนทั้งกิจการ (ม.ค. - ต.ค. 69) -->
       <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm overflow-hidden">
         <h4 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
-          <span>📈</span> ตารางสรุปผลประกอบการรายเดือนทั้งกิจการ ปี 2569 (ม.ค. - 4 พ.ย.)
+          <span>📈</span> ตารางสรุปผลประกอบการรายเดือนทั้งกิจการ ปี 2569 (ม.ค. - ธ.ค.)
         </h4>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs border-collapse">
@@ -1288,7 +1288,7 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500/30 text-blue-200 border border-blue-400/30">
-                ประวัติย้อนหลัง 11 เดือน (ม.ค. - 4 พ.ย. 69)
+                ประวัติย้อนหลัง 12 เดือน (ม.ค. - ธ.ค. 69)
               </span>
               <span class="text-xs text-amber-300 font-semibold">Cash Cow อันดับ 1 🏆</span>
             </div>
@@ -1371,7 +1371,7 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/30 text-amber-200 border border-amber-400/30">
-                ประวัติย้อนหลัง 9 เดือน (มี.ค. - 4 พ.ย. 69)
+                ประวัติย้อนหลัง 10 เดือน (มี.ค. - ธ.ค. 69)
               </span>
               <span class="text-xs text-amber-300 font-semibold">ยอดขายสะสมแตะ 2.29 แสนบาท! 🎯</span>
             </div>
@@ -1454,7 +1454,7 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/30 text-emerald-200 border border-emerald-400/30">
-                ประวัติย้อนหลัง 11 เดือน (ม.ค. - 4 พ.ย. 69)
+                ประวัติย้อนหลัง 12 เดือน (ม.ค. - ธ.ค. 69)
               </span>
               <span class="text-xs text-emerald-300 font-semibold">ทะลุเป้า 40k ติดต่อกัน 5 เดือนซ้อน 🎯</span>
             </div>
@@ -1537,7 +1537,7 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-500/30 text-purple-200 border border-purple-400/30">
-                ประวัติย้อนหลัง 9 เดือน (มี.ค. - 4 พ.ย. 69)
+                ประวัติย้อนหลัง 10 เดือน (มี.ค. - ธ.ค. 69)
               </span>
               <span class="text-xs text-purple-300 font-semibold">ยอดขายสะสมทะลุ 2.29 แสนบาท! 🚀</span>
             </div>
@@ -1632,7 +1632,7 @@
               <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">
                 📈 การวิเคราะห์เชิงกลยุทธ์ (Business Intelligence)
               </span>
-              <span class="text-xs text-indigo-300 font-medium">กลั่นกรองจากข้อมูลจริงสะสม 4 วัน พ.ย. (฿18,776) & สถิติ 11 เดือนเต็ม</span>
+              <span class="text-xs text-indigo-300 font-medium">กลั่นกรองจากข้อมูลจริงสะสม 4 วัน พ.ย. (฿18,776) & สถิติ ${annualHistoryData.length} เดือนเต็ม</span>
             </div>
             <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-2">
               4 มิติวิเคราะห์เจาะลึกเพื่อเพิ่มผลกำไรและประสิทธิภาพร้าน
@@ -2300,28 +2300,28 @@
             <div class="bg-white/10 p-3.5 rounded-2xl border border-white/10">
               <span id="targetB1Label" class="text-blue-300 font-bold block text-xs">สาขา 1 (สัดส่วน 34.0% 🥇)</span>
               <span id="targetB1Daily" class="text-lg sm:text-xl font-bold font-num text-white block mt-1">฿2,348 / วัน</span>
-              <span class="text-[11px] text-blue-200 block mt-1">เป้าเดือน พ.ย.: <strong id="targetB1Total" class="font-num text-amber-300">฿67,433</strong></span>
+              <span class="text-[11px] text-blue-200 block mt-1">เป้าเดือน ธ.ค.: <strong id="targetB1Total" class="font-num text-amber-300">฿67,433</strong></span>
             </div>
 
             <!-- B2 Target -->
             <div class="bg-white/10 p-3.5 rounded-2xl border border-white/10">
               <span id="targetB2Label" class="text-amber-300 font-bold block text-xs">สาขา 2 (สัดส่วน 17.8%)</span>
               <span id="targetB2Daily" class="text-lg sm:text-xl font-bold font-num text-white block mt-1">฿1,229 / วัน</span>
-              <span class="text-[11px] text-blue-200 block mt-1">เป้าเดือน พ.ย.: <strong id="targetB2Total" class="font-num text-amber-300">฿35,303</strong></span>
+              <span class="text-[11px] text-blue-200 block mt-1">เป้าเดือน ธ.ค.: <strong id="targetB2Total" class="font-num text-amber-300">฿35,303</strong></span>
             </div>
 
             <!-- B3 Target -->
             <div class="bg-white/10 p-3.5 rounded-2xl border border-white/10">
               <span id="targetB3Label" class="text-emerald-300 font-bold block text-xs">สาขา 3 (สัดส่วน 29.6% 🥈)</span>
               <span id="targetB3Daily" class="text-lg sm:text-xl font-bold font-num text-emerald-300 block mt-1">฿2,044 / วัน</span>
-              <span class="text-[11px] text-blue-200 block mt-1">เป้าเดือน พ.ย.: <strong id="targetB3Total" class="font-num text-emerald-200">฿58,707</strong></span>
+              <span class="text-[11px] text-blue-200 block mt-1">เป้าเดือน ธ.ค.: <strong id="targetB3Total" class="font-num text-emerald-200">฿58,707</strong></span>
             </div>
 
             <!-- B4 Target -->
             <div class="bg-white/10 p-3.5 rounded-2xl border border-white/10">
               <span id="targetB4Label" class="text-purple-300 font-bold block text-xs">สาขา 4 (สัดส่วน 18.6%)</span>
               <span id="targetB4Daily" class="text-lg sm:text-xl font-bold font-num text-white block mt-1">฿1,285 / วัน</span>
-              <span class="text-[11px] text-blue-200 block mt-1">เป้าเดือน พ.ย.: <strong id="targetB4Total" class="font-num text-amber-300">฿36,890</strong></span>
+              <span class="text-[11px] text-blue-200 block mt-1">เป้าเดือน ธ.ค.: <strong id="targetB4Total" class="font-num text-amber-300">฿36,890</strong></span>
             </div>
 
           </div>
@@ -2336,7 +2336,7 @@
 
   <!-- JAVASCRIPT DATA & INTERACTION LOGIC -->
   <script>
-    // 1. RAW DATA DEFINITIONS (Updated to Day 4 - 4 พ.ย. 2569)
+    // 1. RAW DATA DEFINITIONS (Updated to Day 4 - 4 ธ.ค. 2569)
     let dailyData = [
       { day: 1, r1: 2566, r2: 1328, r3: 1777, r4: 1389, e1: 7817, e2: 5136, e3: 7254, e4: 5253 },
       { day: 2, r1: 1034, r2: 908, r3: 890, r4: 720, e1: 1342, e2: 1151, e3: 604, e4: 941 },
@@ -2453,6 +2453,10 @@
         branchNotes.branch4[d.day] = d.branches.branch4.note;
       });
 
+      const _metaMName = (db.metadata && db.metadata.currentMonthName) || 'ธันวาคม 2569';
+      const _metaMShort = (db.metadata && db.metadata.currentMonthShort) || 'ธ.ค.';
+      const _metaYearShort = String((db.metadata && db.metadata.currentYear) || 2569).slice(-2);
+      const _metaMonthTag = _metaMShort + ' ' + _metaYearShort;
       // 4. Rebuild Annual History
       const novTotRev = branchMeta.all.rev;
       const novTotExp = branchMeta.all.opExp + branchMeta.all.rent;
@@ -2460,8 +2464,8 @@
       annualHistoryData = [
         ...db.history.annual,
         {
-          month: 'พ.ย. 69',
-          fullMonth: `พฤศจิกายน 2569 (${days} วัน)`,
+          month: _metaMonthTag,
+          fullMonth: `${_metaMName} (${days} วัน)`,
           b1Rev: b1Rev,
           b2Rev: b2Rev,
           b3Rev: b3Rev,
@@ -2469,7 +2473,7 @@
           rev: novTotRev,
           totalExp: Math.round(novTotExp),
           net: Math.round(novNet),
-          note: `สะสม ${days} วัน พ.ย. จ่ายค่าเช่าครบ 4 สาขา ฿${formatNumber(totRent)} รายจ่ายรวม ฿${formatNumber(novTotExp)} ยอดขายรวม ฿${formatNumber(novTotRev)}`
+          note: `สะสม ${days} วัน ${_metaMShort} จ่ายค่าเช่าครบ 4 สาขา ฿${formatNumber(totRent)} รายจ่ายรวม ฿${formatNumber(novTotExp)} ยอดขายรวม ฿${formatNumber(novTotRev)}`
         }
       ];
 
@@ -2477,8 +2481,8 @@
       b1HistoryData = [
         ...db.history.branch1,
         {
-          month: 'พ.ย. 69',
-          fullMonth: `พฤศจิกายน 2569 (${days} วัน)`,
+          month: _metaMonthTag,
+          fullMonth: `${_metaMName} (${days} วัน)`,
           target: db.branchConfig.branch1.monthlyTarget,
           rev: b1Rev,
           opExp: Math.round(b1OpExp),
@@ -2492,8 +2496,8 @@
       b2HistoryData = [
         ...db.history.branch2,
         {
-          month: 'พ.ย. 69',
-          fullMonth: `พฤศจิกายน 2569 (${days} วัน)`,
+          month: _metaMonthTag,
+          fullMonth: `${_metaMName} (${days} วัน)`,
           target: db.branchConfig.branch2.monthlyTarget,
           rev: b2Rev,
           opExp: Math.round(b2OpExp),
@@ -2508,8 +2512,8 @@
       b3HistoryData = [
         ...db.history.branch3,
         {
-          month: 'พ.ย. 69',
-          fullMonth: `พฤศจิกายน 2569 (${days} วัน)`,
+          month: _metaMonthTag,
+          fullMonth: `${_metaMName} (${days} วัน)`,
           target: db.branchConfig.branch3.monthlyTarget,
           rev: b3Rev,
           opExp: Math.round(b3OpExp),
@@ -2523,8 +2527,8 @@
       b4HistoryData = [
         ...db.history.branch4,
         {
-          month: 'พ.ย. 69',
-          fullMonth: `พฤศจิกายน 2569 (${days} วัน)`,
+          month: _metaMonthTag,
+          fullMonth: `${_metaMName} (${days} วัน)`,
           target: db.branchConfig.branch4.monthlyTarget,
           rev: b4Rev,
           opExp: Math.round(b4OpExp),
@@ -2551,15 +2555,20 @@
       const lastDOpExp = lastD.branches.branch1.opExpense + lastD.branches.branch2.opExpense + lastD.branches.branch3.opExpense + lastD.branches.branch4.opExpense;
       const totSent = rawDatabase.currentMonthDaily.reduce((s, d) => s + (d.branches.branch1.sent + d.branches.branch2.sent + d.branches.branch3.sent + d.branches.branch4.sent), 0);
       const lastDSent = lastD.branches.branch1.sent + lastD.branches.branch2.sent + lastD.branches.branch3.sent + lastD.branches.branch4.sent;
+      const mName = (rawDatabase.metadata && rawDatabase.metadata.currentMonthName) || 'ธันวาคม 2569';
+      const mShort = (rawDatabase.metadata && rawDatabase.metadata.currentMonthShort) || 'ธ.ค.';
+      const mDays = (rawDatabase.metadata && rawDatabase.metadata.daysInMonth) || 31;
+      const mTarget = (rawDatabase.metadata && rawDatabase.metadata.monthlyTargetTotal) || 180000;
+      const mYearShort = String((rawDatabase.metadata && rawDatabase.metadata.currentYear) || 2569).slice(-2);
 
       const badgeEl = document.getElementById("fcBadgeText");
-      if (badgeEl) badgeEl.innerText = `🚀 สรุปผลประกอบการ: พฤศจิกายน 2569 (Day ${days}: วัน${lastD.dayOfWeek}ที่ ${days} พ.ย.)`;
+      if (badgeEl) badgeEl.innerText = `🚀 สรุปผลประกอบการ: ${mName} (Day ${days}: วัน${lastD.dayOfWeek}ที่ ${days} ${mShort})`;
       
       const dayCountEl = document.getElementById("fcDayCount");
-      if (dayCountEl) dayCountEl.innerText = `วันที่ ${days} จาก 30 วัน (พ.ย. 69)`;
+      if (dayCountEl) dayCountEl.innerText = `วันที่ ${days} จาก ${mDays} วัน (${mShort} ${mYearShort})`;
 
       const headingEl = document.getElementById("fcHeadingText");
-      if (headingEl) headingEl.innerText = `ผลการดำเนินงานเดือนพฤศจิกายน 2569 (สะสม ${days} วัน Day ${days})`;
+      if (headingEl) headingEl.innerText = `ผลการดำเนินงานเดือน${mName} (สะสม ${days} วัน Day ${days})`;
 
       const subEl = document.getElementById("fcSubText");
       if (subEl) subEl.innerHTML = `ผลประกอบการสะสม ${days} วัน: ยอดขายรวม <strong class="text-white font-num">฿${formatNumber(totRev)}</strong> (ว.${days} ฿${formatNumber(lastDRev)}) | รายจ่ายดำเนินงานหน้าร้าน <strong class="text-amber-300 font-num">฿${formatNumber(totOpExp)}</strong> (ว.${days} ฿${formatNumber(lastDOpExp)}) | ค่าเช่าจ่ายสด 4 สาขา <strong class="text-rose-300 font-num">฿${formatNumber(totRent)}</strong> | ยอดเงินโอนส่งสะสม <strong class="text-emerald-400 font-num">฿${formatNumber(totSent)}</strong> (ว.${days} ฿${formatNumber(lastDSent)})`;
@@ -2569,8 +2578,10 @@
 
       const fcRemRevEl = document.getElementById("fcRemainingRevText");
       if (fcRemRevEl) {
-        const pct = ((totRev / 160000) * 100).toFixed(1);
-        fcRemRevEl.innerText = `สะสม ${days} วัน ${pct}% (เป้าหมาย 40k x 4 สาขา = 160k)`;
+        const pct = ((totRev / mTarget) * 100).toFixed(1);
+        const elTargetDisp = document.getElementById('fcMonthlyTargetDisplay');
+        if (elTargetDisp) elTargetDisp.innerText = '฿' + formatNumber(mTarget);
+        fcRemRevEl.innerText = `สะสม ${days} วัน ${pct}% (เป้าหมายรวม ฿${formatNumber(mTarget)})`;
         const pBar = document.getElementById("fcRevProgressBar");
         if (pBar) pBar.style.width = pct + "%";
       }
@@ -2593,7 +2604,7 @@
       // Dynamic Tab 1 Status Header & Banner Footnotes
       const tab1StatusPill = document.getElementById("tab1StatusPill");
       if (tab1StatusPill) {
-        tab1StatusPill.innerText = `สถานะ: วันที่ ${days} พ.ย. 2569 (วัน${lastD.dayOfWeek} • วันที่ ${days} ของเดือนพฤศจิกายน 2569)`;
+        tab1StatusPill.innerText = `สถานะ: วันที่ ${days} ${mShort} 2569 (วัน${lastD.dayOfWeek} • วันที่ ${days} ของเดือน${mName})`;
       }
       const tab1StatusSummary = document.getElementById("tab1StatusSummary");
       if (tab1StatusSummary) {
@@ -2601,11 +2612,11 @@
       }
       const tab1MainHeading = document.getElementById("tab1MainHeading");
       if (tab1MainHeading) {
-        tab1MainHeading.innerText = `ผลการดำเนินงานเดือนพฤศจิกายน 2569 (Day ${days} • วัน${lastD.dayOfWeek}ที่ ${days} พ.ย.)`;
+        tab1MainHeading.innerText = `ผลการดำเนินงานเดือน${mName} (Day ${days} • วัน${lastD.dayOfWeek}ที่ ${days} ${mShort})`;
       }
 
       const fcRevFooter = document.getElementById("fcRevFooter");
-      if (fcRevFooter) fcRevFooter.innerText = `บันทึกข้อมูลเดือนพฤศจิกายน Day ${days} (${days} พ.ย. 69)`;
+      if (fcRevFooter) fcRevFooter.innerText = `บันทึกข้อมูลเดือน${mName} Day ${days} (${days} ${mShort} ${mYearShort})`;
 
       const fcExpTitle = document.getElementById("fcExpTitle");
       if (fcExpTitle) fcExpTitle.innerText = `รายจ่ายรวมตามเกณฑ์เงินสด (สะสม ${days} วัน)`;
@@ -2639,7 +2650,7 @@
 
       const tableSub = document.getElementById("tableSub");
       if (tableSub) {
-        tableSub.innerText = `ข้อมูลรายวันประจำเดือนพฤศจิกายน 2569 รวมทั้ง 4 สาขา (วันที่ 1 - ${days} พ.ย.)`;
+        tableSub.innerText = `ข้อมูลรายวันประจำเดือน${mName} รวมทั้ง 4 สาขา (วันที่ 1 - ${days} ${mShort})`;
       }
 
       // Dynamic Top Navigation Badges
@@ -2651,23 +2662,23 @@
 
       const navCurrentDayBadge = document.getElementById("navCurrentDayBadge");
       if (navCurrentDayBadge) {
-        navCurrentDayBadge.innerText = `พ.ย. 2569 (วันที่ ${days} พ.ย. วัน${lastD.dayOfWeek})`;
+        navCurrentDayBadge.innerText = `${mShort} 2569 (วันที่ ${days} ${mShort} วัน${lastD.dayOfWeek})`;
       }
 
       const navSimulatorBadge = document.getElementById("navSimulatorBadge");
       if (navSimulatorBadge) {
-        navSimulatorBadge.innerText = `พ.ย. (วันที่ ${days})`;
+        navSimulatorBadge.innerText = `${mShort} (วันที่ ${days})`;
       }
 
       // Summary 4 Branches Section (สรุปภาพรวม 4 สาขา)
       const summary4Heading = document.getElementById("summary4Heading");
       if (summary4Heading) {
-        summary4Heading.innerText = `สรุปภาพรวม 4 สาขา (วันที่ 1 - ${days} พ.ย. 69 สะสม ${days} วัน)`;
+        summary4Heading.innerText = `สรุปภาพรวม 4 สาขา (วันที่ 1 - ${days} ${mShort} ${mYearShort} สะสม ${days} วัน)`;
       }
 
       // Branch cards
       const dateEl = document.getElementById("fcBranchDate");
-      if (dateEl) dateEl.innerText = `ข้อมูลวันที่ ${days} พ.ย. 69`;
+      if (dateEl) dateEl.innerText = `ข้อมูลวันที่ ${days} ${mShort} ${mYearShort}`;
 
       ["branch1", "branch2", "branch3", "branch4"].forEach((bk, idx) => {
         const n = idx + 1;
@@ -2694,7 +2705,7 @@
 
         // Update 4-Branch Summary Mini Cards (card-b1-sep..card-b4-sep)
         const sPeriod = document.getElementById(`summaryB${n}Period`);
-        if (sPeriod) sPeriod.innerText = `1-${days} พ.ย.`;
+        if (sPeriod) sPeriod.innerText = `1-${days} ${mShort}`;
 
         const sRevLabel = document.getElementById(`summaryB${n}RevLabel`);
         if (sRevLabel) sRevLabel.innerText = `รายรับสะสม ${days} วัน:`;
@@ -2734,10 +2745,10 @@
         t1Body.innerHTML = "";
         let allRev = 0, allOpExp = 0, allRent = 0, allTotExp = 0, allNet = 0;
         const bData = [
-          { id: "branch1", name: "สาขา 1 🥇", months: "11 เดือน (ม.ค.-" + rawDatabase.metadata.latestDay + " พ.ย.)", list: b1HistoryData, color: "blue", desc: "Cash Cow อันดับ 1 🥇" },
-          { id: "branch2", name: "สาขา 2 🎯", months: "9 เดือน (มี.ค.-" + rawDatabase.metadata.latestDay + " พ.ย.)", list: b2HistoryData, color: "amber", desc: "เปิด มี.ค. 69 🎯" },
-          { id: "branch3", name: "สาขา 3 🥈", months: "11 เดือน (ม.ค.-" + rawDatabase.metadata.latestDay + " พ.ย.)", list: b3HistoryData, color: "emerald", desc: "ยอดขายสม่ำเสมออันดับ 2 🥈" },
-          { id: "branch4", name: "สาขา 4 🚀", months: "9 เดือน (มี.ค.-" + rawDatabase.metadata.latestDay + " พ.ย.)", list: b4HistoryData, color: "purple", desc: "เติบโตเร็ว 🚀" }
+          { id: "branch1", name: "สาขา 1 🥇", months: b1HistoryData.length + " เดือน (ม.ค.-" + rawDatabase.metadata.latestDay + " " + (rawDatabase.metadata.currentMonthShort || "ธ.ค.") + ")", list: b1HistoryData, color: "blue", desc: "Cash Cow อันดับ 1 🥇" },
+          { id: "branch2", name: "สาขา 2 🎯", months: b2HistoryData.length + " เดือน (มี.ค.-" + rawDatabase.metadata.latestDay + " " + (rawDatabase.metadata.currentMonthShort || "ธ.ค.") + ")", list: b2HistoryData, color: "amber", desc: "เปิด มี.ค. 69 🎯" },
+          { id: "branch3", name: "สาขา 3 🥈", months: b3HistoryData.length + " เดือน (ม.ค.-" + rawDatabase.metadata.latestDay + " " + (rawDatabase.metadata.currentMonthShort || "ธ.ค.") + ")", list: b3HistoryData, color: "emerald", desc: "ยอดขายสม่ำเสมออันดับ 2 🥈" },
+          { id: "branch4", name: "สาขา 4 🚀", months: b4HistoryData.length + " เดือน (มี.ค.-" + rawDatabase.metadata.latestDay + " " + (rawDatabase.metadata.currentMonthShort || "ธ.ค.") + ")", list: b4HistoryData, color: "purple", desc: "เติบโตเร็ว 🚀" }
         ];
 
         const grandRev = bData.reduce((sum, b) => sum + b.list.reduce((s, r) => s + r.rev, 0), 0);
@@ -2775,7 +2786,7 @@
           t1Foot.innerHTML = `
             <tr class="bg-indigo-100/70 font-bold border-t-2 border-indigo-300 text-indigo-950">
               <td class="py-3 px-3 font-sans">รวมทั้งกิจการ</td>
-              <td class="py-3 px-3 font-sans">ม.ค. - ${rawDatabase.metadata.latestDay} พ.ย. 2569</td>
+              <td class="py-3 px-3 font-sans">ม.ค. - ${rawDatabase.metadata.latestDay} ธ.ค. 2569</td>
               <td class="py-3 px-3 text-indigo-900">฿${formatNumber(allRev)}</td>
               <td class="py-3 px-3">100.0%</td>
               <td class="py-3 px-3">฿${formatNumber(allOpExp)}</td>
@@ -2783,25 +2794,25 @@
               <td class="py-3 px-3">฿${formatNumber(allTotExp)}</td>
               <td class="py-3 px-3 ${allNet >= 0 ? "text-emerald-700" : "text-red-700"}">${allNet >= 0 ? "+" : ""}฿${formatNumber(allNet)}</td>
               <td class="py-3 px-3 ${allNet >= 0 ? "text-emerald-700" : "text-red-700"}">${allMargin}%</td>
-              <td class="py-3 px-3 text-xs text-indigo-900 font-bold font-sans">ยอดขายสะสมทั้งปีทะลุ ${(allRev/1000000).toFixed(3)} ล้านบาท (฿${formatNumber(allRev)}) 🎉 (เกณฑ์เงินสด รวมค่าเช่าสดล่วงหน้าทั้งเดือน พ.ย.)</td>
+              <td class="py-3 px-3 text-xs text-indigo-900 font-bold font-sans">ยอดขายสะสมทั้งปีทะลุ ${(allRev/1000000).toFixed(3)} ล้านบาท (฿${formatNumber(allRev)}) 🎉 (เกณฑ์เงินสด รวมค่าเช่าสดล่วงหน้าทั้งเดือน ${rawDatabase.metadata.currentMonthShort || "ธ.ค."})</td>
             </tr>
           `;
         }
 
         // Update Tab 2 Executive Metric Cards dynamically
         const elPeriodBadge = document.getElementById("annualPeriodBadge");
-        if (elPeriodBadge) elPeriodBadge.innerText = `มกราคม - พฤศจิกายน 2569 (${annualHistoryData.length} เดือนเต็ม)`;
+        if (elPeriodBadge) elPeriodBadge.innerText = `มกราคม - ${rawDatabase.metadata.currentMonthName || "ธันวาคม 2569"} (${annualHistoryData.length} เดือนเต็ม)`;
 
         const elSalesTag = document.getElementById("annualSalesTag");
         if (elSalesTag) elSalesTag.innerText = `ยอดขายสะสมแตะ ${(allRev/1000000).toFixed(3)} ล้านบาท! 🚀`;
 
         const elDescText = document.getElementById("annualDescText");
-        if (elDescText) elDescText.innerText = `สังเคราะห์ข้อมูลจริง 4 สาขา • ม.ค. - ${rawDatabase.metadata.latestDay} พ.ย. 69 ยอดขายสะสมแตะ ฿${formatNumber(allRev)} • เทศกาลสงกรานต์ทำ All-Time High 2.50 แสนบาท • กำไรสุทธิสะสมรวม ${annualHistoryData.length} เดือน (${allNet >= 0 ? '+' : '-'}฿${formatNumber(Math.abs(allNet))}) โดยสาขา 1 หนุนกำไรสูงสุด`;
+        if (elDescText) elDescText.innerText = `สังเคราะห์ข้อมูลจริง 4 สาขา • ม.ค. - ${rawDatabase.metadata.latestDay} ${rawDatabase.metadata.currentMonthShort || "ธ.ค."} 69 ยอดขายสะสมแตะ ฿${formatNumber(allRev)} • เทศกาลสงกรานต์ทำ All-Time High 2.50 แสนบาท • กำไรสุทธิสะสมรวม ${annualHistoryData.length} เดือน (${allNet >= 0 ? '+' : '-'}฿${formatNumber(Math.abs(allNet))}) โดยสาขา 1 หนุนกำไรสูงสุด`;
 
         const elM1Rev = document.getElementById("annualMetric1Rev");
         if (elM1Rev) elM1Rev.innerText = "฿" + formatNumber(allRev);
 
-        const elM1Sub = document.getElementById("annualMetric1Sub");
+        const elM1Label = document.getElementById("annualMetric1Label");`r`n        if (elM1Label) elM1Label.innerText = `ยอดขายรวมทั้งปี (${annualHistoryData.length} เดือน)`;`r`n        const elM3Sub = document.getElementById("annualMetric3Sub");`r`n        if (elM3Sub) elM3Sub.innerText = `สะสม ${annualHistoryData.length} เดือน (ม.ค. - ${rawDatabase.metadata.latestDay} ${rawDatabase.metadata.currentMonthShort || "ธ.ค."} 69)`;`r`n        const elM1Sub = document.getElementById("annualMetric1Sub");
         if (elM1Sub) elM1Sub.innerText = `เฉลี่ย ฿${formatNumber(Math.round(allRev / annualHistoryData.length))} / เดือน (แตะ ${(allRev/1000000).toFixed(3)} ล้าน)`;
 
         const elM3Net = document.getElementById("annualMetric3Net");
@@ -2846,7 +2857,7 @@
 
     // Load any saved in-place edits from LocalStorage
     try {
-      const savedEdits = localStorage.getItem('financial_dashboard_nov69_data');
+      const savedEdits = localStorage.getItem('financial_dashboard_dec69_data');
       if (savedEdits) {
         const parsed = JSON.parse(savedEdits);
         if (parsed && parsed.dailyData && parsed.dailyData.length > 0) {
@@ -3054,11 +3065,11 @@
       document.getElementById('kpiRevenue').innerText = '฿' + formatNumber(rev);
       const revTitle = document.getElementById('kpiRevTitle');
       if (revTitle) {
-        revTitle.innerText = currentBranch === 'all' ? 'รายรับจริงรวม (พ.ย. 69)' : `รายรับจริง ${b.name} (${b.days} วัน)`;
+        revTitle.innerText = currentBranch === 'all' ? `รายรับจริงรวม (${(rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthShort) || 'ธ.ค.'} 69)` : `รายรับจริง ${b.name} (${b.days} วัน)`;
       }
       document.getElementById('kpiRevenueSub').innerText = currentBranch === 'all' 
-        ? `สะสม ${b.days} วัน (1 - ${b.days} พ.ย. รวม 4 สาขา)` 
-        : `สะสม ${b.days} วัน (1 - ${b.days} พ.ย.) ของ ${b.name}`;
+        ? `สะสม ${b.days} วัน (1 - ${b.days} ${(rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthShort) || 'ธ.ค.'} รวม 4 สาขา)` 
+        : `สะสม ${b.days} วัน (1 - ${b.days} ${(rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthShort) || 'ธ.ค.'}) ของ ${b.name}`;
 
       // KPI Card 2: Operating Expenses
       document.getElementById('kpiOpExp').innerText = '฿' + formatNumber(opExp);
@@ -3150,12 +3161,12 @@
 
       if (titleEl) {
         titleEl.innerText = currentBranch === 'all' 
-          ? `แนวโน้มรายรับ - รายจ่าย รายวัน (รวมทุกสาขา วันที่ 1 - ${branchMeta.all.days} พ.ย. 69)` 
+          ? `แนวโน้มรายรับ - รายจ่าย รายวัน (รวมทุกสาขา วันที่ 1 - ${branchMeta.all.days} ${(rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthShort) || 'ธ.ค.'} 69)` 
           : `แนวโน้มรายรับ - รายจ่าย รายวัน: ${b.name}`;
       }
       if (subEl) {
         subEl.innerText = currentBranch === 'all' 
-          ? `เปรียบเทียบยอดขายและต้นทุนดำเนินงานรวม 4 สาขา (วันที่ 1 - ${branchMeta.all.days} พ.ย. 69)` 
+          ? `เปรียบเทียบยอดขายและต้นทุนดำเนินงานรวม 4 สาขา (วันที่ 1 - ${branchMeta.all.days} ${(rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthShort) || 'ธ.ค.'} 69)` 
           : `ชี้ที่จุดบนกราฟเพื่อดูรายรับ รายจ่าย และผลสุทธิแต่ละวันของ ${b.name}`;
       }
 
@@ -3166,7 +3177,7 @@
 
       if (summaryEl) {
         summaryEl.innerHTML = `
-          <span>ยอดขาย: <strong>วันที่ ${lastP.day} พ.ย.</strong> (฿${formatNumber(lastP.r)})</span>
+          <span>ยอดขาย: <strong>วันที่ ${lastP.day} ${(rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthShort) || "ธ.ค."}</strong> (฿${formatNumber(lastP.r)})</span>
           <span>ผลดำเนินงาน: <strong class="${lastNet >= 0 ? 'text-emerald-600' : 'text-red-600'} font-num">${lastNet >= 0 ? '+' : ''}฿${formatNumber(lastNet)}</strong></span>
         `;
       }
@@ -3369,8 +3380,8 @@
       tbody.innerHTML = '';
 
       if (currentBranch === 'all') {
-        title.innerText = 'ตารางรายรับ - รายจ่าย รายวัน (รวม 4 สาขา พฤศจิกายน 2569)';
-        sub.innerText = `ข้อมูลรายวันประจำเดือนพฤศจิกายน 2569 รวมทั้ง 4 สาขา (วันที่ 1 - ${lastDay} พ.ย.)`;
+        title.innerText = `ตารางรายรับ - รายจ่าย รายวัน (รวม 4 สาขา ${(rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthName) || 'ธันวาคม 2569'})`;
+        sub.innerText = `ข้อมูลรายวันประจำเดือน${(rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthName) || 'ธันวาคม 2569'} รวมทั้ง 4 สาขา (วันที่ 1 - ${lastDay} ${(rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthShort) || 'ธ.ค.'})`;
 
         thead.innerHTML = `
           <tr class="border-b border-slate-200 text-slate-500 font-semibold bg-slate-50 font-sans">
@@ -3443,8 +3454,8 @@
       } else {
         const branchKey = currentBranch;
         const bIdx = branchKey.replace('branch', '');
-        title.innerText = `ตารางรายรับ - รายจ่าย รายวัน: ${b.name} (พฤศจิกายน 2569)`;
-        sub.innerText = `ข้อมูลรายวันประจำเดือนพฤศจิกายน 2569 ของ ${b.name} (${b.days} วันขาย)`;
+        title.innerText = `ตารางรายรับ - รายจ่าย รายวัน: ${b.name} (${(rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthName) || 'ธันวาคม 2569'})`;
+        sub.innerText = `ข้อมูลรายวันประจำเดือน${(rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthName) || 'ธันวาคม 2569'} ของ ${b.name} (${b.days} วันขาย)`;
 
         thead.innerHTML = `
           <tr class="border-b border-slate-200 text-slate-500 font-semibold bg-slate-50 font-sans">
@@ -3887,7 +3898,7 @@
 
         tfoot.innerHTML = `
           <tr class="bg-blue-100/70 font-bold border-t-2 border-blue-300 text-blue-950">
-            <td class="py-3 px-3 font-sans">รวมสะสม ${b1HistoryData.length} เดือน (ถึง ${rawDatabase ? rawDatabase.metadata.latestDay : 4} พ.ย.)</td>
+            <td class="py-3 px-3 font-sans">รวมสะสม ${b1HistoryData.length} เดือน (ถึง ${rawDatabase ? rawDatabase.metadata.latestDay : 8} ${(rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthShort) || "ธ.ค."})</td>
             <td class="py-3 px-3">-</td>
             <td class="py-3 px-3 text-blue-900">฿${formatNumber(totRev)}</td>
             <td class="py-3 px-3">฿${formatNumber(totOpExp)}</td>
@@ -4114,7 +4125,7 @@
 
         tfoot.innerHTML = `
           <tr class="bg-amber-100/70 font-bold border-t-2 border-amber-300 text-amber-950">
-            <td class="py-3 px-3 font-sans">รวมสะสม ${b2HistoryData.length} เดือน (ถึง ${rawDatabase ? rawDatabase.metadata.latestDay : 4} พ.ย.)</td>
+            <td class="py-3 px-3 font-sans">รวมสะสม ${b2HistoryData.length} เดือน (ถึง ${rawDatabase ? rawDatabase.metadata.latestDay : 8} ${(rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthShort) || "ธ.ค."})</td>
             <td class="py-3 px-3">-</td>
             <td class="py-3 px-3 text-amber-900">฿${formatNumber(totRev)}</td>
             <td class="py-3 px-3">฿${formatNumber(totOpExp)}</td>
@@ -4343,7 +4354,7 @@
 
         tfoot.innerHTML = `
           <tr class="bg-emerald-100/70 font-bold border-t-2 border-emerald-300 text-emerald-950">
-            <td class="py-3 px-3 font-sans">รวมสะสม ${b3HistoryData.length} เดือน (ถึง ${rawDatabase ? rawDatabase.metadata.latestDay : 4} พ.ย.)</td>
+            <td class="py-3 px-3 font-sans">รวมสะสม ${b3HistoryData.length} เดือน (ถึง ${rawDatabase ? rawDatabase.metadata.latestDay : 8} ${(rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthShort) || "ธ.ค."})</td>
             <td class="py-3 px-3">-</td>
             <td class="py-3 px-3 text-emerald-900">฿${formatNumber(totRev)}</td>
             <td class="py-3 px-3">฿${formatNumber(totOpExp)}</td>
@@ -4570,7 +4581,7 @@
 
         tfoot.innerHTML = `
           <tr class="bg-purple-100/70 font-bold border-t-2 border-purple-300 text-purple-950">
-            <td class="py-3 px-3 font-sans">รวมสะสม ${b4HistoryData.length} เดือน (ถึง ${rawDatabase ? rawDatabase.metadata.latestDay : 4} พ.ย.)</td>
+            <td class="py-3 px-3 font-sans">รวมสะสม ${b4HistoryData.length} เดือน (ถึง ${rawDatabase ? rawDatabase.metadata.latestDay : 8} ${(rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthShort) || "ธ.ค."})</td>
             <td class="py-3 px-3">-</td>
             <td class="py-3 px-3 text-purple-900">฿${formatNumber(totRev)}</td>
             <td class="py-3 px-3">฿${formatNumber(totOpExp)}</td>
@@ -4692,7 +4703,7 @@
       if (!rawDatabase || !rawDatabase.currentMonthDaily) return;
       const days = rawDatabase.currentMonthDaily.length;
       const latestDay = rawDatabase.metadata.latestDay;
-      const shortMonth = "พ.ย.";
+      const shortMonth = (rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthShort) || "ธ.ค.";
 
       let totCash = 0, totTrans = 0, totRev = 0;
       const bStats = {
@@ -4708,9 +4719,9 @@
           bStats[bk].trans += d.branches[bk].transfer;
           bStats[bk].rev += d.branches[bk].revenue;
         });
-        totCash += (d.total.cash || (d.branches.branch1.cash + d.branches.branch2.cash + d.branches.branch3.cash + d.branches.branch4.cash));
-        totTrans += (d.total.transfer || (d.branches.branch1.transfer + d.branches.branch2.transfer + d.branches.branch3.transfer + d.branches.branch4.transfer));
-        totRev += (d.total.revenue || (d.branches.branch1.revenue + d.branches.branch2.revenue + d.branches.branch3.revenue + d.branches.branch4.revenue));
+        totCash += ((d.total && d.total.cash) || (d.branches.branch1.cash + d.branches.branch2.cash + d.branches.branch3.cash + d.branches.branch4.cash));
+        totTrans += ((d.total && d.total.transfer) || (d.branches.branch1.transfer + d.branches.branch2.transfer + d.branches.branch3.transfer + d.branches.branch4.transfer));
+        totRev += ((d.total && d.total.revenue) || (d.branches.branch1.revenue + d.branches.branch2.revenue + d.branches.branch3.revenue + d.branches.branch4.revenue));
       });
 
       const cashPct = totRev > 0 ? (totCash / totRev * 100) : 0;
@@ -4718,7 +4729,7 @@
 
       // Update Subtitle Badge
       const subBadge = document.getElementById("insightSubtitleBadge");
-      if (subBadge) subBadge.innerText = `กลั่นกรองจากข้อมูลจริงสะสม ${days} วัน ${shortMonth} (฿${formatNumber(totRev)}) & สถิติ 11 เดือนเต็ม`;
+      if (subBadge) subBadge.innerText = `กลั่นกรองจากข้อมูลจริงสะสม ${days} วัน ${shortMonth} (฿${formatNumber(totRev)}) & สถิติ ${annualHistoryData.length} เดือนเต็ม`;
 
       // Top Quick Badges
       const transBadge = document.getElementById("insightTransferPctBadge");
@@ -5011,7 +5022,7 @@
 
       const progressPct = Math.min(100, Math.max(0, (currentRevenue / targetMonthlyRevenue) * 100));
       const monthName = (rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthName) || "พฤศจิกายน 2569";
-      const shortMonth = "พ.ย.";
+      const shortMonth = (rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthShort) || "ธ.ค.";
 
       const goalInput = document.getElementById('profitGoalInput');
       const goalSlider = document.getElementById('profitGoalSlider');
@@ -5144,7 +5155,7 @@
       const blob = new Blob([bom + csv], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "สรุปภาพรวม_4สาขา_พฤศจิกายน_2569.csv";
+      a.download = `สรุปภาพรวม_4สาขา_${((rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthName) || "ธันวาคม 2569").replace(" ","_")}.csv`;
       a.click();
     }
 
@@ -5204,7 +5215,7 @@
         csv += `${b.name},${b.list.length} เดือน,${r},${pct},${Math.round(op)},${Math.round(rent)},${Math.round(exp)},${Math.round(net)},${margin},${b.desc}\n`;
       });
       const allMargin = ((allNet / allRev) * 100).toFixed(2) + '%';
-      csv += `รวมทั้งกิจการ,ม.ค. - พ.ย. 2569,${allRev},100.00%,${Math.round(allOpExp)},${Math.round(allRent)},${Math.round(allTotExp)},${Math.round(allNet)},${allMargin},ยอดขายสะสมทั้งปีแตะ ${(allRev/1000000).toFixed(3)} ล้านบาท\n\n`;
+      csv += `รวมทั้งกิจการ,ม.ค. - ธ.ค. 2569,${allRev},100.00%,${Math.round(allOpExp)},${Math.round(allRent)},${Math.round(allTotExp)},${Math.round(allNet)},${allMargin},ยอดขายสะสมทั้งปีแตะ ${(allRev/1000000).toFixed(3)} ล้านบาท\n\n`;
 
       csv += "ตารางที่ 2: สรุปผลประกอบการรายเดือนทั้งกิจการ ปี 2569\n";
       csv += "เดือน,ปี,สาขา 1 (บาท),สาขา 2 (บาท),สาขา 3 (บาท),สาขา 4 (บาท),รายรับรวม (บาท),รายจ่ายรวม (บาท),กำไร/ขาดทุนสุทธิ (บาท),อัตรากำไร (Margin),หมายเหตุสำคัญ\n";
@@ -5212,7 +5223,7 @@
         const margin = ((d.net / d.rev) * 100).toFixed(2) + '%';
         csv += `${d.fullMonth.split(' ')[0]},2569,${d.b1Rev || 0},${d.b2Rev || 0},${d.b3Rev || 0},${d.b4Rev || 0},${d.rev},${d.totalExp},${d.net},${margin},"${d.note}"\n`;
       });
-      csv += `รวมสะสม 11 เดือน,-,${bData[0].list.reduce((s,x)=>s+x.rev,0)},${bData[1].list.reduce((s,x)=>s+x.rev,0)},${bData[2].list.reduce((s,x)=>s+x.rev,0)},${bData[3].list.reduce((s,x)=>s+x.rev,0)},${allRev},${Math.round(allTotExp)},${Math.round(allNet)},${allMargin},"ยอดขายสะสมแตะ ${(allRev/1000000).toFixed(3)} ล้านบาท"`;
+      csv += `รวมสะสม ${annualHistoryData.length} เดือน,-,${bData[0].list.reduce((s,x)=>s+x.rev,0)},${bData[1].list.reduce((s,x)=>s+x.rev,0)},${bData[2].list.reduce((s,x)=>s+x.rev,0)},${bData[3].list.reduce((s,x)=>s+x.rev,0)},${allRev},${Math.round(allTotExp)},${Math.round(allNet)},${allMargin},"ยอดขายสะสมแตะ ${(allRev/1000000).toFixed(3)} ล้านบาท"`;
 
       const blob = new Blob([bom + csv], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement("a");
@@ -5363,7 +5374,7 @@
       dailyData.forEach(d => {
         const opt = document.createElement('option');
         opt.value = d.day;
-        opt.innerText = `วันที่ ${d.day} พ.ย. 69`;
+        opt.innerText = `วันที่ ${d.day} ${(rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthShort) || "ธ.ค."} 69`;
         if (d.day === day) opt.selected = true;
         select.appendChild(opt);
       });
@@ -5416,7 +5427,7 @@
 
       // Save to localStorage
       try {
-        localStorage.setItem('financial_dashboard_nov69_data', JSON.stringify({ dailyData }));
+        localStorage.setItem('financial_dashboard_dec69_data', JSON.stringify({ dailyData }));
       } catch (e) {
         console.warn(e);
       }
@@ -5436,13 +5447,13 @@
         const totR = d.r1 + d.r2 + d.r3 + d.r4;
         const totE = d.e1 + d.e2 + d.e3 + d.e4;
         const net = totR - totE;
-        csv += `${d.day} พ.ย. 69,${d.r1},${d.e1},${d.r2},${d.e2},${d.r3},${d.e3},${d.r4},${d.e4},${totR},${totE},${net}\n`;
+        csv += `${d.day} ${(rawDatabase && rawDatabase.metadata && rawDatabase.metadata.currentMonthShort) || "ธ.ค."} 69,${d.r1},${d.e1},${d.r2},${d.e2},${d.r3},${d.e3},${d.r4},${d.e4},${totR},${totE},${net}\n`;
       });
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `รายงานรายวัน_4สาขา_พย2569_แก้ไขล่าสุด.csv`;
+      a.download = `รายงานรายวัน_4สาขา_ธค2569_แก้ไขล่าสุด.csv`;
       a.click();
     }
   </script>
@@ -5465,7 +5476,7 @@
           <label class="text-xs font-bold text-slate-700">เลือกวันที่:</label>
           <select id="editDaySelect" onchange="loadDayDataToModal()" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 focus:ring-2 focus:ring-blue-500">
           </select>
-          <span class="text-xs text-slate-500 font-sans">เดือนพฤศจิกายน 2569</span>
+          <span id="editModalMonthLabel" class="text-xs text-slate-500 font-sans">เดือนธันวาคม 2569</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-sans">
