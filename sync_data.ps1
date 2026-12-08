@@ -104,17 +104,26 @@ $annTotRent = $annB1Rent + $annB2Rent + $annB3Rent + $annB4Rent
 $annTotExp = $annB1TotExp + $annB2TotExp + $annB3TotExp + $annB4TotExp
 $annTotNet = $annB1Net + $annB2Net + $annB3Net + $annB4Net
 
+$mName = if ($db.metadata.currentMonthName) { $db.metadata.currentMonthName } else { "ธันวาคม 2569" }
+$mShort = if ($db.metadata.currentMonthShort) { $db.metadata.currentMonthShort } else { "ธ.ค." }
+$mOnly = $mName.Split(' ')[0]
+$b1Count = $db.history.branch1.Count + 1
+$b2Count = $db.history.branch2.Count + 1
+$b3Count = $db.history.branch3.Count + 1
+$b4Count = $db.history.branch4.Count + 1
+$annCount = $db.history.annual.Count + 1
+
 # 4. Generate สรุปภาพรวมปี_2569.csv
 $annualCsvLines = @(
-    "ตารางที่ 1: สรุปเปรียบเทียบผลประกอบการ 4 สาขา ประจำปี 2569 (มกราคม - พฤศจิกายน 2569 ข้อมูลถึง $days พ.ย.)",
+    "ตารางที่ 1: สรุปเปรียบเทียบผลประกอบการ 4 สาขา ประจำปี 2569 (มกราคม - $mName ข้อมูลถึง $days $mShort)",
     "สาขา,ช่วงเวลาที่มีข้อมูล,รายรับรวม (บาท),สัดส่วนรายรับ,รายจ่ายดำเนินงาน (บาท),ค่าเช่าบันทึก (บาท),รายจ่ายรวม (บาท),กำไร/ขาดทุนสุทธิ (บาท),อัตรากำไร (Margin),บทบาทและสถานะทางธุรกิจ",
-    "สาขา 1,11 เดือน (ม.ค.-$days พ.ย.),$annB1Rev,$([math]::Round(($annB1Rev/$annTotRev)*100,2))%,$([math]::Round($annB1OpExp,0)),$([math]::Round($annB1Rent,0)),$([math]::Round($annB1TotExp,0)),$([math]::Round($annB1Net,0)),$([math]::Round(($annB1Net/$annB1Rev)*100,2))%,Cash Cow อันดับ 1 (กำไรสุทธิสูงสุดและยอดขายสูงสุดในกลุ่ม ทะลุ $([math]::Round($annB1Rev/10000,2)) แสน ปิดเดือน พ.ย. ทะลุเป้า 4 หมื่นที่ $([string]::Format('{0:N0}',$b1Rev)) บ. 🥇)",
-    "สาขา 2,9 เดือน (มี.ค.-$days พ.ย.),$annB2Rev,$([math]::Round(($annB2Rev/$annTotRev)*100,2))%,$([math]::Round($annB2OpExp,0)),$([math]::Round($annB2Rent,2)),$([math]::Round($annB2TotExp,2)),$([math]::Round($annB2Net,2)),$([math]::Round(($annB2Net/$annB2Rev)*100,2))%,เปิด มี.ค. 69 ยอดสะสมแตะ $([math]::Round($annB2Rev/10000,3)) แสนบาท ปิดเดือน พ.ย. ที่ $([string]::Format('{0:N0}',$b2Rev)) บ. 🎯",
-    "สาขา 3,11 เดือน (ม.ค.-$days พ.ย.),$annB3Rev,$([math]::Round(($annB3Rev/$annTotRev)*100,2))%,$([math]::Round($annB3OpExp,0)),$([math]::Round($annB3Rent,0)),$([math]::Round($annB3TotExp,0)),$([math]::Round($annB3Net,0)),$([math]::Round(($annB3Net/$annB3Rev)*100,2))%,ปิดเดือน พ.ย. ที่ $([string]::Format('{0:N0}',$b3Rev)) บ. (กำไรดำเนินงาน +$([string]::Format('{0:N0}',$b3OpProfit)) บ.) ส่งเงินสะสม ฿$([math]::Round($b3Sent,0)) บ. 🏆 🥈",
-    "สาขา 4,9 เดือน (มี.ค.-$days พ.ย.),$annB4Rev,$([math]::Round(($annB4Rev/$annTotRev)*100,2))%,$([math]::Round($annB4OpExp,0)),$([math]::Round($annB4Rent,0)),$([math]::Round($annB4TotExp,0)),$([math]::Round($annB4Net,0)),$([math]::Round(($annB4Net/$annB4Rev)*100,2))%,เติบโตเร็ว ยอดสะสมแตะ $([math]::Round($annB4Rev/10000,3)) แสนบาท ปิดเดือน พ.ย. พลิกกำไรสุทธิ +$([string]::Format('{0:N0}',$b4Net)) บ. (กำไรดำเนินงาน +$([string]::Format('{0:N0}',$b4OpProfit)) บ.) 🚀",
-    "รวมทั้งกิจการ,ม.ค. - $days พ.ย. 2569,$annTotRev,100.00%,$([math]::Round($annTotOpExp,0)),$([math]::Round($annTotRent,2)),$([math]::Round($annTotExp,2)),$([math]::Round($annTotNet,2)),$([math]::Round(($annTotNet/$annTotRev)*100,2))%,ยอดขายสะสมทั้งปีทะลุ $([math]::Round($annTotRev/1000000,3)) ล้านบาท ($([string]::Format('{0:N0}', $annTotRev)) บ.) 🎉 (เกณฑ์เงินสด Cash Basis รวมจ่ายค่าเช่าสดล่วงหน้าทั้งเดือน พ.ย. ครบ $([string]::Format('{0:N2}', $totRent)) บ. รายจ่ายรวม $([string]::Format('{0:N0}', $annTotExp)) บ.)",
+    "สาขา 1,$b1Count เดือน (ม.ค.-$days $mShort),$annB1Rev,$([math]::Round(($annB1Rev/$annTotRev)*100,2))%,$([math]::Round($annB1OpExp,0)),$([math]::Round($annB1Rent,0)),$([math]::Round($annB1TotExp,0)),$([math]::Round($annB1Net,0)),$([math]::Round(($annB1Net/$annB1Rev)*100,2))%,Cash Cow อันดับ 1 (กำไรสุทธิสูงสุดและยอดขายสูงสุดในกลุ่ม ทะลุ $([math]::Round($annB1Rev/10000,2)) แสน ยอด $mShort แตะ $([string]::Format('{0:N0}',$b1Rev)) บ. 🥇)",
+    "สาขา 2,$b2Count เดือน (มี.ค.-$days $mShort),$annB2Rev,$([math]::Round(($annB2Rev/$annTotRev)*100,2))%,$([math]::Round($annB2OpExp,0)),$([math]::Round($annB2Rent,2)),$([math]::Round($annB2TotExp,2)),$([math]::Round($annB2Net,2)),$([math]::Round(($annB2Net/$annB2Rev)*100,2))%,เปิด มี.ค. 69 ยอดสะสมแตะ $([math]::Round($annB2Rev/10000,3)) แสนบาท ยอด $mShort $([string]::Format('{0:N0}',$b2Rev)) บ. 🎯",
+    "สาขา 3,$b3Count เดือน (ม.ค.-$days $mShort),$annB3Rev,$([math]::Round(($annB3Rev/$annTotRev)*100,2))%,$([math]::Round($annB3OpExp,0)),$([math]::Round($annB3Rent,0)),$([math]::Round($annB3TotExp,0)),$([math]::Round($annB3Net,0)),$([math]::Round(($annB3Net/$annB3Rev)*100,2))%,ยอดขายสะสมเดือน $mShort $([string]::Format('{0:N0}',$b3Rev)) บ. นำอันดับ 1 ประจำเดือน 🏆 🥈",
+    "สาขา 4,$b4Count เดือน (มี.ค.-$days $mShort),$annB4Rev,$([math]::Round(($annB4Rev/$annTotRev)*100,2))%,$([math]::Round($annB4OpExp,0)),$([math]::Round($annB4Rent,0)),$([math]::Round($annB4TotExp,0)),$([math]::Round($annB4Net,0)),$([math]::Round(($annB4Net/$annB4Rev)*100,2))%,เติบโตเร็ว ยอดสะสมแตะ $([math]::Round($annB4Rev/10000,3)) แสนบาท ยอด $mShort $([string]::Format('{0:N0}',$b4Rev)) บ. กำไรดำเนินงาน +$([string]::Format('{0:N0}',$b4OpProfit)) บ. 🚀",
+    "รวมทั้งกิจการ,ม.ค. - $days $mShort 2569,$annTotRev,100.00%,$([math]::Round($annTotOpExp,0)),$([math]::Round($annTotRent,2)),$([math]::Round($annTotExp,2)),$([math]::Round($annTotNet,2)),$([math]::Round(($annTotNet/$annTotRev)*100,2))%,ยอดขายสะสมทั้งปีทะลุ $([math]::Round($annTotRev/1000000,3)) ล้านบาท ($([string]::Format('{0:N0}', $annTotRev)) บ.) 🎉 (เกณฑ์เงินสด Cash Basis รวมจ่ายค่าเช่าสดล่วงหน้าทั้งเดือน $mShort ครบ $([string]::Format('{0:N2}', $totRent)) บ. รายจ่ายรวม $([string]::Format('{0:N0}', $annTotExp)) บ.)",
     "",
-    "ตารางที่ 2: สรุปผลประกอบการรายเดือนทั้งกิจการ ปี 2569 (มกราคม - พฤศจิกายน 2569 ข้อมูลถึง $days พ.ย.)",
+    "ตารางที่ 2: สรุปผลประกอบการรายเดือนทั้งกิจการ ปี 2569 (มกราคม - $mName ข้อมูลถึง $days $mShort)",
     "เดือน,ปี,สาขา 1 (บาท),สาขา 2 (บาท),สาขา 3 (บาท),สาขา 4 (บาท),รายรับรวม (บาท),รายจ่ายรวม (บาท),กำไร/ขาดทุนสุทธิ (บาท),อัตรากำไร (Margin),หมายเหตุสำคัญ"
 )
 
@@ -123,10 +132,10 @@ foreach ($a in $db.history.annual) {
 }
 # Current Month row
 $novMargin = [math]::Round(($totNet / $totRev) * 100, 2)
-$annualCsvLines += "พฤศจิกายน ($days วัน),2569,$b1Rev,$b2Rev,$b3Rev,$b4Rev,$totRev,$([math]::Round($totExp,0)),$([math]::Round($totNet,0)),$novMargin%,`"สะสม $days วัน (1-$days พ.ย. 69) ยอดขายรวม $([string]::Format('{0:N0}',$totRev)) บ. จ่ายค่าเช่าสดครบ 4 สาขา $([string]::Format('{0:N2}',$totRent)) บ. รายจ่ายรวมเกณฑ์เงินสด $([string]::Format('{0:N0}',$totExp)) บ. กำไรดำเนินงานสะสม +$([string]::Format('{0:N0}',$totOpProfit)) บ. กำไรสุทธิทั้งปี $([string]::Format('{0:+#,##0;-#,##0;0}',[math]::Round($annTotNet,0))) บ.`""
+$annualCsvLines += "$mOnly ($days วัน),2569,$b1Rev,$b2Rev,$b3Rev,$b4Rev,$totRev,$([math]::Round($totExp,0)),$([math]::Round($totNet,0)),$novMargin%,`"สะสม $days วัน (1-$days $mShort 69) ยอดขายรวม $([string]::Format('{0:N0}',$totRev)) บ. จ่ายค่าเช่าสดครบ 4 สาขา $([string]::Format('{0:N2}',$totRent)) บ. รายจ่ายรวมเกณฑ์เงินสด $([string]::Format('{0:N0}',$totExp)) บ. กำไรดำเนินงานสะสม $([string]::Format('{0:+#,##0;-#,##0;0}',[math]::Round($totOpProfit,0))) บ. กำไรสุทธิทั้งปี $([string]::Format('{0:+#,##0;-#,##0;0}',[math]::Round($annTotNet,0))) บ.`""
 # Cumulative row
 $annMargin = [math]::Round(($annTotNet / $annTotRev) * 100, 2)
-$annualCsvLines += "รวมสะสม 11 เดือน,-,$annB1Rev,$annB2Rev,$annB3Rev,$annB4Rev,$annTotRev,$([math]::Round($annTotExp,0)),$([math]::Round($annTotNet,0)),$annMargin%,`"ยอดขายสะสมทะลุ $([math]::Round($annTotRev/1000000,3)) ล้านบาท ($([string]::Format('{0:N0}', $annTotRev)) บ.) 🎉 รายจ่ายรวม $([string]::Format('{0:N0}', $annTotExp)) บ. (รวมค่าเช่าจ่ายสดล่วงหน้าทั้งเดือน พ.ย. ครบ 100%)`""
+$annualCsvLines += "รวมสะสม $annCount เดือน,-,$annB1Rev,$annB2Rev,$annB3Rev,$annB4Rev,$annTotRev,$([math]::Round($annTotExp,0)),$([math]::Round($annTotNet,0)),$annMargin%,`"ยอดขายสะสมทะลุ $([math]::Round($annTotRev/1000000,3)) ล้านบาท ($([string]::Format('{0:N0}', $annTotRev)) บ.) 🎉 รายจ่ายรวม $([string]::Format('{0:N0}', $annTotExp)) บ. (รวมค่าเช่าจ่ายสดล่วงหน้าทั้งเดือน $mShort ครบ 100%)`""
 
 $annualCsvPath = Join-Path $workDir "สรุปภาพรวมปี_2569.csv"
 [System.IO.File]::WriteAllLines($annualCsvPath, $annualCsvLines, [System.Text.Encoding]::UTF8)
@@ -138,9 +147,9 @@ foreach ($m in $db.history.branch1) {
     $b1Lines += "$($m.fullMonth.Split(' ')[0]),2569,$($m.target),$($m.rev),$($m.opExp),$($m.rent),$($m.totalExp),$($m.net),$($m.margin)%,$($m.note)"
 }
 $b1NovMargin = [math]::Round(($b1Net / $b1Rev) * 100, 2)
-$b1Lines += "พฤศจิกายน ($days วัน),2569,$([int]$db.branchConfig.branch1.monthlyTarget),$b1Rev,$([math]::Round($b1OpExp,0)),$([math]::Round($b1Rent,0)),$([math]::Round($b1TotExp,0)),$([math]::Round($b1Net,0)),$b1NovMargin%,`"สะสม $days วัน (1-$days พ.ย. 69) ยอดขาย $([string]::Format('{0:N0}',$b1Rev)) บ. (ว.$days ขาย $([string]::Format('{0:N0}',$db.currentMonthDaily[-1].branches.branch1.revenue)) บ. ยอดขายสูงสุดประจำวัน) จ่ายดำเนินงาน $([string]::Format('{0:N0}',$b1OpExp)) บ. ค่าเช่า $([string]::Format('{0:N0}',$b1Rent)) บ. รวมจ่าย $([string]::Format('{0:N0}',$b1TotExp)) บ. 🥇`""
+$b1Lines += "$mOnly ($days วัน),2569,$([int]$db.branchConfig.branch1.monthlyTarget),$b1Rev,$([math]::Round($b1OpExp,0)),$([math]::Round($b1Rent,0)),$([math]::Round($b1TotExp,0)),$([math]::Round($b1Net,0)),$b1NovMargin%,`"สะสม $days วัน (1-$days $mShort 69) ยอดขาย $([string]::Format('{0:N0}',$b1Rev)) บ. (ว.$days ขาย $([string]::Format('{0:N0}',$db.currentMonthDaily[-1].branches.branch1.revenue)) บ.) จ่ายดำเนินงาน $([string]::Format('{0:N0}',$b1OpExp)) บ. ค่าเช่า $([string]::Format('{0:N0}',$b1Rent)) บ. รวมจ่าย $([string]::Format('{0:N0}',$b1TotExp)) บ. 🥇`""
 $b1AnnMargin = [math]::Round(($annB1Net / $annB1Rev) * 100, 2)
-$b1Lines += "รวมสะสม 11 เดือน,-,-,$annB1Rev,$([math]::Round($annB1OpExp,0)),$([math]::Round($annB1Rent,0)),$([math]::Round($annB1TotExp,0)),$([math]::Round($annB1Net,0)),$b1AnnMargin%,`"ยอดขายและกำไรสุทธิสะสมอันดับ 1 ของทุกสาขา (ยอดขายแตะ $([math]::Round($annB1Rev/10000,2)) แสน กำไรสะสมแตะ $([math]::Round($annB1Net/10000,2)) หมื่นบาท)`""
+$b1Lines += "รวมสะสม $b1Count เดือน,-,-,$annB1Rev,$([math]::Round($annB1OpExp,0)),$([math]::Round($annB1Rent,0)),$([math]::Round($annB1TotExp,0)),$([math]::Round($annB1Net,0)),$b1AnnMargin%,`"ยอดขายและกำไรสุทธิสะสมอันดับ 1 ของทุกสาขา (ยอดขายแตะ $([math]::Round($annB1Rev/10000,2)) แสน กำไรสะสมแตะ $([math]::Round($annB1Net/10000,2)) หมื่นบาท)`""
 [System.IO.File]::WriteAllLines((Join-Path $workDir "สรุปประวัติย้อนหลัง_สาขา1.csv"), $b1Lines, [System.Text.Encoding]::UTF8)
 Write-Host "Updated: สรุปประวัติย้อนหลัง_สาขา1.csv" -ForegroundColor Green
 
@@ -150,9 +159,9 @@ foreach ($m in $db.history.branch2) {
     $b2Lines += "$($m.fullMonth),$($m.target),$($m.rev),$($m.opExp),$($m.rentPaid),$($m.rentAmort),$($m.net),$($m.margin)%,$($m.note)"
 }
 $b2NovMargin = [math]::Round(($b2Net / $b2Rev) * 100, 2)
-$b2Lines += "พฤศจิกายน ($days วัน),$([int]$db.branchConfig.branch2.monthlyTarget),$b2Rev,$([math]::Round($b2OpExp,0)),$([math]::Round($b2Rent,0)),$([math]::Round($b2Rent,2)),$([math]::Round($b2Net,0)),$b2NovMargin%,`"สะสม $days วัน (1-$days พ.ย. 69) ยอดขาย $([string]::Format('{0:N0}',$b2Rev)) บ. (ว.$days ขาย $([string]::Format('{0:N0}',$db.currentMonthDaily[-1].branches.branch2.revenue)) บ. ลงสต็อกไก่จ๊อ/ไส้กรอก ฿707) จ่ายดำเนินงาน $([string]::Format('{0:N0}',$b2OpExp)) บ. ค่าเช่า $([string]::Format('{0:N0}',$b2Rent)) บ. รวมจ่าย $([string]::Format('{0:N0}',$b2TotExp)) บ.`""
+$b2Lines += "$mOnly ($days วัน),$([int]$db.branchConfig.branch2.monthlyTarget),$b2Rev,$([math]::Round($b2OpExp,0)),$([math]::Round($b2Rent,0)),$([math]::Round($b2Rent,2)),$([math]::Round($b2Net,0)),$b2NovMargin%,`"สะสม $days วัน (1-$days $mShort 69) ยอดขาย $([string]::Format('{0:N0}',$b2Rev)) บ. (ว.$days ขาย $([string]::Format('{0:N0}',$db.currentMonthDaily[-1].branches.branch2.revenue)) บ.) จ่ายดำเนินงาน $([string]::Format('{0:N0}',$b2OpExp)) บ. ค่าเช่า $([string]::Format('{0:N0}',$b2Rent)) บ. รวมจ่าย $([string]::Format('{0:N0}',$b2TotExp)) บ.`""
 $b2AnnMargin = [math]::Round(($annB2Net / $annB2Rev) * 100, 2)
-$b2Lines += "รวม 9 เดือน (มี.ค. - $days พ.ย. 69),-,$annB2Rev,$([math]::Round($annB2OpExp,0)),$([math]::Round($annB2Rent,2)),$([math]::Round($annB2Rent,2)),$([math]::Round($annB2Net,2)),$b2AnnMargin%,`"ยอดขายสะสมแตะ $([math]::Round($annB2Rev/10000,3)) แสนบาท รายจ่ายรวม $([string]::Format('{0:N2}',$annB2TotExp)) บ.`""
+$b2Lines += "รวม $b2Count เดือน (มี.ค. - $days $mShort 69),-,$annB2Rev,$([math]::Round($annB2OpExp,0)),$([math]::Round($annB2Rent,2)),$([math]::Round($annB2Rent,2)),$([math]::Round($annB2Net,2)),$b2AnnMargin%,`"ยอดขายสะสมแตะ $([math]::Round($annB2Rev/10000,3)) แสนบาท รายจ่ายรวม $([string]::Format('{0:N2}',$annB2TotExp)) บ.`""
 [System.IO.File]::WriteAllLines((Join-Path $workDir "สรุปประวัติย้อนหลัง_สาขา2.csv"), $b2Lines, [System.Text.Encoding]::UTF8)
 Write-Host "Updated: สรุปประวัติย้อนหลัง_สาขา2.csv" -ForegroundColor Green
 
@@ -162,9 +171,9 @@ foreach ($m in $db.history.branch3) {
     $b3Lines += "$($m.fullMonth.Split(' ')[0]),2569,$($m.target),$($m.rev),$($m.totalExp),$($m.rent),$($m.net),$($m.margin)%,$($m.note)"
 }
 $b3NovMargin = [math]::Round(($b3Net / $b3Rev) * 100, 2)
-$b3Lines += "พฤศจิกายน ($days วัน),2569,$([int]$db.branchConfig.branch3.monthlyTarget),$b3Rev,$([math]::Round($b3TotExp,0)),$([math]::Round($b3Rent,0)),$([math]::Round($b3Net,0)),$b3NovMargin%,`"สะสม $days วัน (1-$days พ.ย. 69) ยอดขาย $([string]::Format('{0:N0}',$b3Rev)) บ. แชมป์ยอดขายและกำไรสุทธิ Cash Basis +฿$([string]::Format('{0:N0}',$b3Net)) (ว.$days ขาย $([string]::Format('{0:N0}',$db.currentMonthDaily[-1].branches.branch3.revenue)) บ. ลงสต็อกไข่เต่า ฿1,455) จ่ายดำเนินงาน $([string]::Format('{0:N0}',$b3OpExp)) บ. ค่าเช่าจ่ายสด $([string]::Format('{0:N0}',$b3Rent)) บ. รวมจ่าย $([string]::Format('{0:N0}',$b3TotExp)) บ. ส่งเงินรวมสะสม $([string]::Format('{0:N0}',$b3Sent)) บ. 🏆`""
+$b3Lines += "$mOnly ($days วัน),2569,$([int]$db.branchConfig.branch3.monthlyTarget),$b3Rev,$([math]::Round($b3TotExp,0)),$([math]::Round($b3Rent,0)),$([math]::Round($b3Net,0)),$b3NovMargin%,`"สะสม $days วัน (1-$days $mShort 69) ยอดขาย $([string]::Format('{0:N0}',$b3Rev)) บ. นำอันดับ 1 ประจำเดือน (ว.$days ขาย $([string]::Format('{0:N0}',$db.currentMonthDaily[-1].branches.branch3.revenue)) บ.) จ่ายดำเนินงาน $([string]::Format('{0:N0}',$b3OpExp)) บ. ค่าเช่าจ่ายสด $([string]::Format('{0:N0}',$b3Rent)) บ. รวมจ่าย $([string]::Format('{0:N0}',$b3TotExp)) บ. 🏆`""
 $b3AnnMargin = [math]::Round(($annB3Net / $annB3Rev) * 100, 2)
-$b3Lines += "รวมสะสม 11 เดือน,-,-,$annB3Rev,$([math]::Round($annB3TotExp,0)),$([math]::Round($annB3Rent,0)),$([math]::Round($annB3Net,0)),$b3AnnMargin%,`"ยอดขายสม่ำเสมออันดับ 2 ทะลุ $([math]::Round($annB3Rev/10000,2)) แสนบาท ($([string]::Format('{0:N0}',$annB3Rev)) บ.) รายจ่ายรวม $([string]::Format('{0:N0}',$annB3TotExp)) บ.`""
+$b3Lines += "รวมสะสม $b3Count เดือน,-,-,$annB3Rev,$([math]::Round($annB3TotExp,0)),$([math]::Round($annB3Rent,0)),$([math]::Round($annB3Net,0)),$b3AnnMargin%,`"ยอดขายสม่ำเสมออันดับ 2 ทะลุ $([math]::Round($annB3Rev/10000,2)) แสนบาท ($([string]::Format('{0:N0}',$annB3Rev)) บ.) รายจ่ายรวม $([string]::Format('{0:N0}',$annB3TotExp)) บ.`""
 [System.IO.File]::WriteAllLines((Join-Path $workDir "สรุปประวัติย้อนหลัง_สาขา3.csv"), $b3Lines, [System.Text.Encoding]::UTF8)
 Write-Host "Updated: สรุปประวัติย้อนหลัง_สาขา3.csv" -ForegroundColor Green
 
@@ -174,9 +183,9 @@ foreach ($m in $db.history.branch4) {
     $b4Lines += "$($m.fullMonth),$($m.target),$($m.rev),$($m.opExp),$($m.rentPaid),$($m.rentAmort),$($m.net),$($m.margin)%,$($m.note)"
 }
 $b4NovMargin = [math]::Round(($b4Net / $b4Rev) * 100, 2)
-$b4Lines += "พฤศจิกายน ($days วัน),$([int]$db.branchConfig.branch4.monthlyTarget),$b4Rev,$([math]::Round($b4OpExp,0)),$([math]::Round($b4Rent,0)),$([math]::Round($b4Rent,2)),$([math]::Round($b4Net,0)),$b4NovMargin%,`"สะสม $days วัน (1-$days พ.ย. 69) ยอดขาย $([string]::Format('{0:N0}',$b4Rev)) บ. (ว.24 หยุดร้าน, ว.$days ขาย $([string]::Format('{0:N0}',$db.currentMonthDaily[-1].branches.branch4.revenue)) บ. กำไรดำเนินงานสะสม +฿$([string]::Format('{0:N0}',$b4OpProfit))) จ่ายดำเนินงาน $([string]::Format('{0:N0}',$b4OpExp)) บ. ค่าเช่า $([string]::Format('{0:N0}',$b4Rent)) บ. รวมจ่าย $([string]::Format('{0:N0}',$b4TotExp)) บ.`""
+$b4Lines += "$mOnly ($days วัน),$([int]$db.branchConfig.branch4.monthlyTarget),$b4Rev,$([math]::Round($b4OpExp,0)),$([math]::Round($b4Rent,0)),$([math]::Round($b4Rent,2)),$([math]::Round($b4Net,0)),$b4NovMargin%,`"สะสม $days วัน (1-$days $mShort 69) ยอดขาย $([string]::Format('{0:N0}',$b4Rev)) บ. (ว.$days ขาย $([string]::Format('{0:N0}',$db.currentMonthDaily[-1].branches.branch4.revenue)) บ. กำไรดำเนินงานสะสม +฿$([string]::Format('{0:N0}',$b4OpProfit))) จ่ายดำเนินงาน $([string]::Format('{0:N0}',$b4OpExp)) บ. ค่าเช่า $([string]::Format('{0:N0}',$b4Rent)) บ. รวมจ่าย $([string]::Format('{0:N0}',$b4TotExp)) บ.`""
 $b4AnnMargin = [math]::Round(($annB4Net / $annB4Rev) * 100, 2)
-$b4Lines += "รวม 9 เดือน (มี.ค. - $days พ.ย. 69),-,$annB4Rev,$([math]::Round($annB4OpExp,0)),$([math]::Round($annB4Rent,2)),$([math]::Round($annB4Rent,2)),$([math]::Round($annB4Net,2)),$b4AnnMargin%,`"ยอดขายสะสมแตะ $([math]::Round($annB4Rev/10000,3)) แสนบาท เติบโตต่อเนื่อง ทะลุ $([math]::Round($annB4Rev/10000,3)) แสนบาท`""
+$b4Lines += "รวม $b4Count เดือน (มี.ค. - $days $mShort 69),-,$annB4Rev,$([math]::Round($annB4OpExp,0)),$([math]::Round($annB4Rent,2)),$([math]::Round($annB4Rent,2)),$([math]::Round($annB4Net,2)),$b4AnnMargin%,`"ยอดขายสะสมแตะ $([math]::Round($annB4Rev/10000,3)) แสนบาท เติบโตต่อเนื่อง ทะลุ $([math]::Round($annB4Rev/10000,3)) แสนบาท`""
 [System.IO.File]::WriteAllLines((Join-Path $workDir "สรุปประวัติย้อนหลัง_สาขา4.csv"), $b4Lines, [System.Text.Encoding]::UTF8)
 Write-Host "Updated: สรุปประวัติย้อนหลัง_สาขา4.csv" -ForegroundColor Green
 
@@ -197,7 +206,7 @@ foreach ($d in $db.currentMonthDaily) {
 }
 
 $oldDataJsonPath = Join-Path $workDir "data.json"
-$lastSavedImage = "สาขา1/11_พค/S__72130756.jpg"
+$lastSavedImage = "สาขา1/12_ธค/dec_day1_8.jpg"
 
 $compatData = @{
     lastSavedImage = $lastSavedImage
