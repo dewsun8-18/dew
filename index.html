@@ -2812,7 +2812,11 @@
         const elM1Rev = document.getElementById("annualMetric1Rev");
         if (elM1Rev) elM1Rev.innerText = "฿" + formatNumber(allRev);
 
-        const elM1Label = document.getElementById("annualMetric1Label");`r`n        if (elM1Label) elM1Label.innerText = `ยอดขายรวมทั้งปี (${annualHistoryData.length} เดือน)`;`r`n        const elM3Sub = document.getElementById("annualMetric3Sub");`r`n        if (elM3Sub) elM3Sub.innerText = `สะสม ${annualHistoryData.length} เดือน (ม.ค. - ${rawDatabase.metadata.latestDay} ${rawDatabase.metadata.currentMonthShort || "ธ.ค."} 69)`;`r`n        const elM1Sub = document.getElementById("annualMetric1Sub");
+        const elM1Label = document.getElementById("annualMetric1Label");
+        if (elM1Label) elM1Label.innerText = `ยอดขายรวมทั้งปี (${annualHistoryData.length} เดือน)`;
+        const elM3Sub = document.getElementById("annualMetric3Sub");
+        if (elM3Sub) elM3Sub.innerText = `สะสม ${annualHistoryData.length} เดือน (ม.ค. - ${rawDatabase.metadata.latestDay} ${rawDatabase.metadata.currentMonthShort || "ธ.ค."} 69)`;
+        const elM1Sub = document.getElementById("annualMetric1Sub");
         if (elM1Sub) elM1Sub.innerText = `เฉลี่ย ฿${formatNumber(Math.round(allRev / annualHistoryData.length))} / เดือน (แตะ ${(allRev/1000000).toFixed(3)} ล้าน)`;
 
         const elM3Net = document.getElementById("annualMetric3Net");
