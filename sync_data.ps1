@@ -206,7 +206,7 @@ foreach ($d in $db.currentMonthDaily) {
 }
 
 $oldDataJsonPath = Join-Path $workDir "data.json"
-$lastSavedImage = "สาขา1/12_ธค/dec_day9_12.jpg"
+$lastSavedImage = "สาขา1/12_ธค/dec_day13_14.jpg"
 
 $compatData = @{
     lastSavedImage = $lastSavedImage
