@@ -1497,14 +1497,126 @@
                                                 "totalExpense":  4808,
                                                 "sent":  0
                                             }
+                              },
+                              {
+                                  "date":  "2026-12-15",
+                                  "day":  15,
+                                  "dayOfWeek":  "อังคาร",
+                                  "branches":  {
+                                                   "branch1":  {
+                                                                   "rent":  0,
+                                                                   "totalExpense":  390,
+                                                                   "transfer":  1099,
+                                                                   "cash":  241,
+                                                                   "opExpense":  390,
+                                                                   "revenue":  1340,
+                                                                   "sent":  0,
+                                                                   "note":  "สด ฿241, โอน ฿1,099, รวมรับ ฿1,340 ยอดขายและกำไรหน้าร้านสูงสุดประจำวัน +฿950 🏆 ค่าแรง ฿350, น้ำแข็ง ฿40 รวมจ่าย ฿390"
+                                                               },
+                                                   "branch2":  {
+                                                                   "rent":  0,
+                                                                   "totalExpense":  801,
+                                                                   "transfer":  270,
+                                                                   "cash":  331,
+                                                                   "opExpense":  801,
+                                                                   "revenue":  604,
+                                                                   "sent":  0,
+                                                                   "note":  "สด ฿331, โอน ฿270, รวมรับตามสมุด ฿604, ค่าแรง ฿350, น้ำแข็ง ฿80, น้ำมัน ฿51, โมเลน ฿120, มัน/ไข่เต่า ฿200 รวมจ่าย ฿801 หน้าร้าน -฿197"
+                                                               },
+                                                   "branch3":  {
+                                                                   "rent":  0,
+                                                                   "totalExpense":  400,
+                                                                   "transfer":  210,
+                                                                   "cash":  410,
+                                                                   "opExpense":  400,
+                                                                   "revenue":  620,
+                                                                   "sent":  0,
+                                                                   "note":  "สด ฿410, โอน ฿210, รวมรับ ฿620 (คันหนึ่ง), ค่าแรง ฿400 รวมจ่าย ฿400 หน้าร้านกำไร +฿220"
+                                                               },
+                                                   "branch4":  {
+                                                                   "rent":  0,
+                                                                   "totalExpense":  611,
+                                                                   "transfer":  395,
+                                                                   "cash":  390,
+                                                                   "opExpense":  611,
+                                                                   "revenue":  785,
+                                                                   "sent":  0,
+                                                                   "note":  "สด ฿390, โอน ฿395, รวมรับ ฿785, ค่าแรง ฿350, น้ำแข็ง ฿40, น้ำมัน ฿51, โมเลน ฿50, กล้วย ฿120 รวมจ่าย ฿611 หน้าร้านกำไร +฿174"
+                                                               }
+                                               },
+                                  "total":  {
+                                                "cash":  1372,
+                                                "transfer":  1974,
+                                                "revenue":  3349,
+                                                "opExpense":  2202,
+                                                "rent":  0,
+                                                "totalExpense":  2202,
+                                                "sent":  0
+                                            }
+                              },
+                              {
+                                  "date":  "2026-12-16",
+                                  "day":  16,
+                                  "dayOfWeek":  "พุธ",
+                                  "branches":  {
+                                                   "branch1":  {
+                                                                   "rent":  0,
+                                                                   "totalExpense":  385,
+                                                                   "transfer":  673,
+                                                                   "cash":  638,
+                                                                   "opExpense":  385,
+                                                                   "revenue":  1311,
+                                                                   "sent":  0,
+                                                                   "note":  "สด ฿638, โอน ฿673, รวมรับ ฿1,311, ค่าแรง ฿350, ผัก ฿35 รวมจ่าย ฿385 กำไรหน้าร้านสูงสุดประจำวัน +฿926 🏆"
+                                                               },
+                                                   "branch2":  {
+                                                                   "rent":  0,
+                                                                   "totalExpense":  1056,
+                                                                   "transfer":  165,
+                                                                   "cash":  749,
+                                                                   "opExpense":  1056,
+                                                                   "revenue":  914,
+                                                                   "sent":  0,
+                                                                   "note":  "สด ฿749, โอน ฿165, รวมรับ ฿914, ค่าแรง ฿350, น้ำแข็ง ฿40, หมูปิ้ง/ข้าวเหนียว ฿366, ผัก/ลูกชิ้น ฿300 รวมจ่าย ฿1,056 หน้าร้าน -฿142"
+                                                               },
+                                                   "branch3":  {
+                                                                   "rent":  0,
+                                                                   "totalExpense":  593,
+                                                                   "transfer":  460,
+                                                                   "cash":  930,
+                                                                   "opExpense":  593,
+                                                                   "revenue":  1390,
+                                                                   "sent":  0,
+                                                                   "note":  "สด ฿930, โอน ฿460, รวมรับ ฿1,390 ยอดขายสูงสุดประจำวัน 🥇 ค่าแรง ฿400, น้ำมัน ฿153, น้ำแข็ง ฿40 รวมจ่าย ฿593 หน้าร้านกำไร +฿797 🚀"
+                                                               },
+                                                   "branch4":  {
+                                                                   "rent":  0,
+                                                                   "totalExpense":  670,
+                                                                   "transfer":  680,
+                                                                   "cash":  375,
+                                                                   "opExpense":  670,
+                                                                   "revenue":  1055,
+                                                                   "sent":  0,
+                                                                   "note":  "สด ฿375, โอน ฿680, รวมรับ ฿1,055, ค่าแรง ฿350, น้ำมัน ฿51, กล้วย ฿129, ไก่จ๊อ ฿140 รวมจ่าย ฿670 หน้าร้านกำไร +฿385"
+                                                               }
+                                               },
+                                  "total":  {
+                                                "cash":  2692,
+                                                "transfer":  1978,
+                                                "revenue":  4670,
+                                                "opExpense":  2704,
+                                                "rent":  0,
+                                                "totalExpense":  2704,
+                                                "sent":  0
+                                            }
                               }
                           ],
     "metadata":  {
                      "currentYear":  2569,
                      "businessName":  "ร้านลูกชิ้น \u0026 โมเลน 4 สาขา",
                      "version":  "1.0",
-                     "lastUpdated":  "2026-12-14 20:00:00",
-                     "latestDay":  14,
+                     "lastUpdated":  "2026-12-16 18:45:00",
+                     "latestDay":  16,
                      "daysInMonth":  31,
                      "currentMonthName":  "ธันวาคม 2569",
                      "currentMonth":  12,
